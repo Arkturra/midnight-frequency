@@ -47,8 +47,41 @@ async function loadGame(scripts) {
         if (!cached) preload(scripts[i].url, scripts[i].integrity);
         return cached;
     });
+    function streamAudio(audio) {
+        // Keep native seeking, Web Audio and media gestures. Let the browser
+        // try Pages when it cannot open or decode the mirror's stream.
+        const path = audio.dataset.track;
+        const mirror = cdn + path;
+        audio.crossOrigin = 'anonymous';
+        for (const src of [mirror, path]) {
+            const source = document.createElement('source');
+            source.src = src;
+            source.type = 'audio/mpeg';
+            audio.appendChild(source);
+        }
+        let timer;
+        function cancel() { clearTimeout(timer); }
+        function waiting() {
+            cancel();
+            if (audio.paused || audio.readyState >= 3) return;
+            timer = setTimeout(() => {
+                if (audio.paused || audio.readyState >= 3 || audio.currentSrc !== mirror) return;
+                const position = audio.currentTime;
+                audio.src = path;
+                if (position > 0) audio.currentTime = position;
+                audio.play().catch(() => {});
+            }, 4000);
+        }
+        for (const event of ['play', 'waiting']) audio.addEventListener(event, waiting);
+        for (const event of ['playing', 'pause', 'ended']) audio.addEventListener(event, cancel);
+    }
     await ready;
     try {
+        const useMirror = cdn && (await Promise.all(sources)).every(Boolean);
+        for (const audio of document.querySelectorAll('audio[data-track]')) {
+            if (useMirror) streamAudio(audio);
+            else audio.src = audio.dataset.track;
+        }
         for (let i = 0; i < scripts.length; i++) {
             const blob = await sources[i];
             const {url, integrity} = scripts[i];

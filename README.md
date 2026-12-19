@@ -22,7 +22,7 @@ npm run build
 `docs/` 是 GitHub Pages 的站点根目录。在项目根目录运行 `python -m http.server 8080 --bind 127.0.0.1 --directory docs`，访问 [本机网页](http://127.0.0.1:8080/) 检查效果。发布时将源码和重新生成的 `docs/` 一起提交到 `main` 分支。仓库的 Pages 设置使用 `Deploy from a branch`，选择 `main` 和 `/docs`。
 
 - 构建时合并、压缩游戏脚本并嵌入场景。大段音乐与电视音频在播放时加载。
-- 在 `github.io` 的项目网页上，浏览器从 [JSDMirror](https://github.com/jsdmirror/JSDMirror) 请求 Three.js 和游戏脚本。两份文件以 SHA-384 校验。超时、网络错误或内容不符时，页面自动回到同源脚本。首页和录音由 Pages 提供，其他主机直接使用同源文件。
+- 在 `github.io` 的项目网页上，浏览器从 [JSDMirror](https://github.com/jsdmirror/JSDMirror) 请求 Three.js 和游戏脚本。两份文件以 SHA-384 校验。超时、网络错误或内容不符时，页面自动回到同源脚本。两份脚本都通过校验后，音乐与电视录音也优先走镜像，加载失败或长时间缓冲时回到 Pages。首页与短音效始终由 Pages 提供，其他主机直接使用同源文件。
 - 更新版本后用无痕窗口检查中继站、音乐切换和手机操作。存档和照片保存在浏览器中，在不同域名之间不会自动同步。
 - 仓库包含游戏与编辑器源文件。测试资料、浏览器临时数据、托管凭据、依赖和离线导出文件不随仓库发布。
 

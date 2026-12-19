@@ -25,7 +25,7 @@ async function build() {
     // Avoid opening four music streams and the TV recording during first paint.
     html = html.replace(/<audio\b[^>]*\bsrc="(assets\/[\w-]+\.mp3)"[^>]*>/g, (tag, file) => {
         if (tag.includes('preload="metadata"') || file === 'assets/301-evening.mp3')
-            tag = tag.replace(/preload="\w+"/, 'preload="none"');
+            tag = tag.replace(/preload="\w+"/, 'preload="none"').replace(' src=', ' data-track=');
         return tag.replace(file, asset(file));
     });
     const scripts = [];
