@@ -1,0 +1,22 @@
+# Local reviews, browser data, hosting state, credentials
+/.qa/
+/.publish/
+/previews/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+*.local
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Reproducible offline bundles and the web build
+/AFTERHOURS*.html
+/AFTERHOURS-preview.png
+/dist/
+
+# Unused art trials and generation notes
+/assets/posters/

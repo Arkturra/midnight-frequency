@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#141619">
+  <title>午夜频段</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="darkroom.css">
+  <link rel="stylesheet" href="shops.css">
+  <link rel="stylesheet" href="handheld.css">
+</head>
+<body>
+<canvas id="wallpaper" aria-hidden="true" width="1800" height="1080"></canvas>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M2 5h2M2 12h2M2 19h2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-3c0-6 16-6 16 0v3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 2v1"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 21 21 3"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke-width="0"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 13V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M21 11v4a4 4 0 0 1-4 4H5m3 3-3-3 3-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2m-11 4h8"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M3 5v6h6"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v7"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><path d="m7 18-3-6 3-6m10 12 3-6-3-6M9 15l-1-3 1-3m6 6 1-3-1-3"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-journey" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8zM11 13 21 3"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M16 15h1a4 4 0 0 0 0-8A6 6 0 0 0 5.5 9 3 3 0 0 0 6 15h1M8 18l-1 2m5-3-1 3m5-2-1 2"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.5L7 6M20 14l-4 .5 1 3.5M4 14l4 .5L7 18M20 10l-4-.5 1-3.5"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><path d="M17 2v6m-3-3h6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10q0 4-7 12-7-8-7-12a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="i-hop" viewBox="0 0 24 24"><circle cx="12" cy="4.9" r="2" fill="currentColor"/><path d="M4.5 5.8 9.7 10h4.7l5.1-5M12 9v5.5M6 19l2.7-4.5h5.8l3.6 4.5M3 22h4m10 0h4" stroke-width="2.3"/></symbol>
+  <symbol id="i-fast" viewBox="0 0 24 24"><circle cx="16" cy="4" r="1.9" fill="currentColor"/><path d="m6 10 3-3 5 .9 2.4 4 4.5-.2M13.6 8l-3.2 6.1 5.2 1.9 1.1 5.2m-6.2-7.3-3 4.3-5.1.4" stroke-width="2.2"/><path d="M1 13h5M2 6h2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.4 13V4.8a1.7 1.7 0 0 1 3.4 0v6.4-2.6a1.55 1.55 0 0 1 3.1 0v3.2-1.9a1.5 1.5 0 0 1 3 0v2.5-1a1.5 1.5 0 0 1 3 0v4.2a6.5 6.5 0 0 1-6.5 6.4h-1.6q-3.6 0-5.4-2.7l-4-6.2q-.8-1.3.4-2.2 1.1-1 2.6.4l2 2.2M4 4l1.1 1.1M15.9 3l-1 1.2"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M4 3v12h16v-3H8V3ZM6 15v6m12-6v6M8 8H4"/></symbol>
+  <symbol id="i-stand" viewBox="0 0 24 24"><path d="M3 9v7h13M5 16v5m9-5v5m2-10V3l-4 4m4-4 4 4"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><path d="M3 8V5h4m10 0h4v3m0 8v3h-4M7 19H3v-3M5 12q7-10 14 0-7 10-14 0Z"/><circle cx="12" cy="12" r="2.4"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Zm14 0v14"/></symbol>
+  <symbol id="i-throw" viewBox="0 0 24 24"><circle cx="6" cy="17" r="4"/><path d="M6 8c4-6 10-6 14 0m-5 0 5 1V4m-5 10h7m-6 0 1 5h3l1-5"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M5 10h14M12 3v14M7.5 5a8 8 0 0 1 0 10m9-10a8 8 0 0 0 0 10M7 21h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></symbol>
+</svg>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><img src="assets/mark.svg" alt=""><div><h1>午夜频段</h1><div class="brand-sub">MIDNIGHT FREQUENCY</div></div></div>
+  <div class="header-actions">
+    <div class="themePick" role="group" aria-label="界面主题">
+      <button data-skin="midnight" title="午夜频段" aria-label="午夜频段"><i></i><span>午夜频段</span></button>
+      <button data-skin="aero" title="Frutiger Aero" aria-label="Frutiger Aero"><i></i><span>Frutiger Aero</span></button>
+      <button data-skin="nocturne" title="夜晚 Frutiger Aero" aria-label="夜晚 Frutiger Aero"><i></i><span>星夜 Aero</span></button>
+    </div>
+    <button id="helpBtn" aria-label="操作指南" title="操作指南 · H"><svg><use href="#i-help"/></svg><span>操作指南</span></button>
+    <button id="settingsBtn" class="square" aria-label="系统设置" title="系统设置"><svg><use href="#i-tune"/></svg></button>
+  </div>
+</div></header>
+<main>
+  <div class="sectionline"><div><span class="slash">///</span> 夜游手记 <small>WINTER NIGHT</small><span class="online"><i></i>00:17</span></div>
+    <div class="travel"><button id="weatherBtn" title="切换天气 · Q"><svg><use href="#i-rain"/></svg><b id="weatherName">小雨</b> <kbd>Q</kbd></button><button id="liftBtn" title="夜间出行 · M"><svg><use href="#i-journey"/></svg>出行 <kbd>M</kbd></button></div>
+  </div>
+  <div class="layout">
+    <section class="worldpanel">
+      <div class="feedbar"><span><i></i>实时画面 <b>/ FIELD FEED</b></span><div class="resolution-label"><label for="resolution">分辨率</label><kbd>F</kbd></div><select id="resolution" aria-label="画面分辨率" aria-keyshortcuts="F"><option value="320">320×240 · PS1</option><option value="480" selected>480×360 · Y2K</option><option value="640">640×480 · DC</option><option value="native">Native(原生)</option></select><button id="viewBtn" title="纯画面 · 按 U 或双击画面恢复" aria-label="切换纯画面，按 U 或双击恢复" aria-keyshortcuts="U" aria-pressed="false"><svg><use href="#i-eye"/></svg><span>纯画面</span><kbd>U</kbd></button><button id="fullBtn" aria-label="全屏游戏" title="全屏游戏 · F11" aria-keyshortcuts="F11" aria-pressed="false"><svg><use href="#i-full"/></svg></button></div>
+      <div class="monitor"><div id="stage" tabindex="0" aria-label="午夜频段，使用 WASD 移动，移动鼠标环顾，空格跳跃，U 切换纯画面">
+        <canvas id="world"></canvas><div class="screenFx"></div><output id="fovHint" hidden></output>
+        <div id="filmTools" hidden>
+          <button id="takePhoto" aria-keyshortcuts="P" title="拍下当前画面 · P" aria-label="拍照">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/><path d="M17.5 10h1"/></svg><kbd>P</kbd>
+          </button>
+          <button id="rollBtn" aria-keyshortcuts="L" title="翻看底片与相片 · L" aria-label="翻看底片与相片">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg><kbd>L</kbd>
+          </button>
+        </div>
+        <div class="location" aria-hidden="true"><h2 id="zoneTitle"></h2></div>
+        <div id="drinks" role="group" aria-label="冷藏饮料" hidden>
+          <button id="juice" aria-keyshortcuts="1" hidden><kbd>1</kbd><i aria-hidden="true"></i>拿健力宝</button>
+          <button id="icedTea" aria-keyshortcuts="2" hidden><kbd>2</kbd><i aria-hidden="true"></i>拿旭日升</button>
+          <button id="sip" aria-keyshortcuts="G" hidden><kbd>G</kbd><i aria-hidden="true"></i><span></span></button>
+        </div>
+        <div id="actions">
+          <button id="interactPrompt" aria-keyshortcuts="E" hidden><kbd>E</kbd><span></span><svg aria-hidden="true"><use href="#i-right"/></svg><svg class="touchGlyph" aria-hidden="true"><use href="#i-hand"/></svg></button>
+          <button id="restPrompt" aria-keyshortcuts="C" hidden><kbd>C</kbd><span>坐下</span><svg class="touchGlyph" aria-hidden="true"><use href="#i-seat"/></svg></button>
+        </div>
+        <button id="skipRide" hidden>到站下车 <kbd>E</kbd><svg class="touchGlyph"><use href="#i-skip"/></svg></button>
+        <div id="courtHUD" hidden><div><span></span><b></b></div><button id="shoot" aria-label="按住投篮">按住投篮<svg class="touchGlyph"><use href="#i-throw"/></svg></button><button id="dribble" title="G 拍球或收球" aria-keyshortcuts="G" aria-label="拍球">拍球<svg class="touchGlyph"><use href="#i-ball"/></svg></button><button id="drop" aria-label="放下">放下<svg class="touchGlyph"><use href="#i-drop"/></svg></button><i><em></em></i></div>
+        <div id="notice" role="status"></div>
+        <button class="touchpad" id="movePad" aria-label="滑动摇杆移动">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="32"/><path d="m44 14 6-5 6 5m30 30 5 6-5 6M56 86l-6 5-6-5M14 56l-5-6 5-6"/></svg><i></i>
+        </button>
+        <button id="fastBtn" class="glassKey" aria-label="切换快走" aria-pressed="false"><svg><use href="#i-fast"/></svg></button>
+        <button id="jumpBtn" class="glassKey" aria-label="跳跃"><svg><use href="#i-hop"/></svg></button>
+        <div id="stageTools">
+          <button id="fullMap" class="glassKey" aria-label="放大地图" aria-haspopup="dialog" aria-controls="mapSheet"><svg><use href="#i-map"/></svg></button>
+          <button id="touchLens" class="glassKey" aria-label="切换视角"><svg><use href="#i-lens"/></svg></button>
+          <button id="touchBare" class="glassKey" aria-label="纯画面"><svg><use href="#i-eye"/></svg></button>
+          <button id="leaveFull" class="glassKey" aria-label="退出全屏"><svg><use href="#i-unfull"/></svg></button>
+        </div>
+        <button id="restoreHud" class="glassKey" aria-label="退出纯画面"><svg><use href="#i-back"/></svg></button>
+        <div id="curtain" aria-hidden="true">
+          <span><b id="passageCode"></b><strong id="passageName"></strong></span>
+        </div>
+      </div></div>
+      <dialog id="mapSheet" aria-labelledby="mapName">
+        <button id="mapDismiss" aria-label="隐藏地图"><span><b id="mapName"></b><svg><use href="#i-close"/></svg></span>
+        <canvas id="fullMapCanvas"></canvas><span id="fullCount"></span></button>
+      </dialog>
+      <div class="controlbar"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span id="lookHint"><svg><use href="#i-mouse"/></svg><b>移动环顾</b></span><span><kbd>E</kbd> 交互</span><span><kbd>V</kbd> 视角</span><span><kbd>B</kbd> 表情</span><span class="jumpHint"><kbd>Space</kbd> 跳跃</span><span class="morekey"><kbd>H</kbd> 指南</span></div>
+    </section>
+    <aside>
+      <section class="panel map-panel"><h3><svg><use href="#i-map"/></svg>区域地图 <small>AREA MAP</small></h3>
+        <div class="mapwrap"><canvas id="map" aria-label="探索地图，显示当前位置与交互点"></canvas><span class="mapfloor"></span><span class="north">▲<br>N</span></div>
+        <div class="legend"><span><i class="you"></i>当前位置</span><span><i class="tape"></i><span id="mapItem">线索</span></span><span><i class="exit"></i><span id="mapExit">楼梯口</span></span></div>
+      </section>
+      <section class="panel mission">
+        <h3><svg><use href="#i-list"/></svg>探索手记 <small id="logLabel">MISSION LOG</small><button id="archive" hidden>查看记录 <kbd>R</kbd></button></h3>
+        <div class="mission-title"><strong id="missionTitle">藏在街角的频率</strong><span id="count">00 <b>/ 03</b></span></div>
+        <div class="progress"><i></i><i></i><i></i></div><p id="missionText">三家店各藏一个数字。靠近琥珀色菱形，按 E 查看。</p>
+      </section>
+      <section class="panel operator"><h3><svg><use href="#i-user"/></svg>角色控制 <small>OPERATOR</small></h3>
+        <div class="identity"><div class="portrait"><canvas id="portrait"></canvas></div><div><div class="opname">小鱼</div><div class="opdesc"><i></i> 漫游者 <b>/</b> WANDERER</div></div></div>
+        <div class="choice"><label>视角</label><div class="seg views" role="group" aria-label="视角"><button id="third" aria-pressed="true">第三<wbr>人称</button><button id="first" aria-pressed="false">第一<wbr>人称</button><button id="monitor" aria-pressed="false">固定<wbr>跟拍</button></div></div>
+        <div class="choice"><label>表情</label><div class="seg" id="moods" role="group" aria-label="表情"></div></div>
+      </section>
+  <section class="player" aria-label="Lo-fi 音乐播放器">
+    <audio id="tv301" preload="auto" src="assets/301-evening.mp3"></audio>
+    <audio id="handle301" preload="auto" src="assets/301-handle.mp3"></audio>
+    <audio id="shut301" preload="auto" src="assets/301-shut.mp3"></audio>
+    <audio id="stationDrop" preload="auto" src="assets/station-drop.mp3"></audio>
+    <audio id="line301" preload="auto" src="assets/301-phone.mp3"></audio>
+    <audio id="rainWindow" preload="metadata" src="assets/rain-window.mp3"></audio>
+    <audio id="blueHour" preload="metadata" src="assets/blue-hour.mp3"></audio>
+    <audio id="midnight" preload="metadata" src="assets/midnight.mp3"></audio>
+    <audio id="hydro" preload="metadata" src="assets/hydro.mp3"></audio>
+    <canvas class="album" id="sleeve" width="64" height="64" aria-label="专辑封面"></canvas>
+    <div class="track"><div class="air"><i></i> LO-FI RADIO <b>/</b> <span id="trackNum">TAPE 01</span></div><strong id="trackTitle">末班之后</strong><small id="trackEnglish">After the Last Train</small></div>
+    <div class="waveWrap"><canvas id="wave" aria-hidden="true"></canvas><input type="range" min="0" max="1000" value="0" id="seek" aria-label="音乐进度"><div class="times"><span id="elapsed">00:00</span><span id="duration">02:40</span></div></div>
+    <div class="transport">
+      <button id="prev" aria-label="上一首"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" aria-label="播放音乐"><svg><use href="#i-play"/></svg></button>
+      <button id="next" aria-label="下一首"><svg><use href="#i-next"/></svg></button>
+      <button id="repeatOne" aria-label="单曲循环" aria-pressed="false" title="开启单曲循环"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-repeat"/><path d="M10 10l2-1.4v6.8m-2.2 0h4.4" stroke-width="2"/></svg></button>
+    </div>
+    <div class="vol"><button id="mute" aria-label="静音"><svg><use href="#i-volume"/></svg></button><input id="volume" type="range" min="0" max="100" value="55" aria-label="音乐音量"></div>
+  </section>
+    </aside>
+  </div>
+  <footer><span><i></i> <span id="saveState">本地存档就绪</span></span><span>MIDNIGHT FREQUENCY <b>//</b> NIGHT EDITION</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalhead"><span id="modalLabel"></span><button id="closeModal" title="关闭 · Esc" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="modalBody"></div></dialog>
+<script src="js/interface.js"></script>
+<script src="js/shopplay.js"></script>
+<script src="assets/three.min.js"></script><script src="js/model.js"></script><script src="js/art.js"></script><script src="js/prints.js"></script>
+<script src="js/wallprints.js"></script>
+<script src="js/kaleidoscope.js"></script>
+<script src="js/swing.js"></script>
+<script src="js/rooftown.js"></script><script src="js/department.js"></script><script src="js/shopfront.js"></script>
+<script src="js/photosticker.js"></script><script src="js/stickerbook.js"></script>
+<script src="js/seating.js"></script>
+<script src="js/surfaces.js"></script><script src="js/trees.js"></script><script src="js/furnishings.js"></script><script src="js/fish.js"></script><script src="js/stairwell.js"></script><script src="js/studio.js"></script><script src="js/river.js"></script>
+<script type="application/json" id="layout-data">{"version":1,"levels":{},"assets":{}}</script><script src="js/layout.js"></script><script src="js/bus.js"></script><script src="js/play.js"></script><script src="js/avenue.js"></script><script src="js/marine.js"></script><script src="js/drinks.js"></script><script src="js/ocean.js"></script><script src="js/horizon.js"></script><script src="js/desktop.js"></script><script src="js/conservatory.js"></script><script src="js/aero.js"></script><script src="js/laundry.js"></script><script src="js/tide.js"></script><script src="js/beacon.js"></script><script src="js/ferris.js"></script><script src="js/wharf.js"></script><script src="js/skiff.js"></script><script src="js/harbor.js"></script>
+<script src="js/bedroom.js"></script><script src="js/broadcast.js"></script><script src="js/apartment.js"></script><script src="js/district.js"></script><script src="js/world.js"></script><script src="js/score.js"></script>
+<script src="js/soundscape.js"></script><script src="js/neighborhood.js"></script><script src="js/interior-sound.js"></script>
+<script src="js/ambience.js"></script><script src="js/radio.js"></script><script src="js/darkroom.js"></script><script src="js/tracking.js"></script><script src="js/game.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+午夜频段 · 深夜中继站
+station-drop.mp3
+
+使用以下两份 CC0 录音，节选并调整了播放速度、均衡和音量。
+硬币入槽与滚落用第一份，出罐、挡板和机身响动用第二份。
+剪辑后的托盘撞击与游戏中罐子落下的时刻对齐。
+
+kyles — coin in jukebox slot +fall2.flac
+https://freesound.org/people/kyles/sounds/637368/
+
+ToniTobe — VendingMachineCoins.wav
+https://freesound.org/people/ToniTobe/sounds/233288/
+
+CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/

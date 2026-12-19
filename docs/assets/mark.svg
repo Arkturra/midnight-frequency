@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="night" cx=".55" cy=".95" r=".94">
+      <stop stop-color="#0aacc9"/><stop offset=".52" stop-color="#104db0"/><stop offset=".9" stop-color="#0c225f"/><stop offset="1" stop-color="#2366a6"/>
+    </radialGradient>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ffdf94"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#e7fcff" stop-opacity=".52"/><stop offset="1" stop-color="#efffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="23" fill="url(#night)" stroke="#9dedff" stroke-width="1.6"/>
+  <path d="M21 6.6A17.8 17.8 0 1 0 40 33.5C22 43.9 6.6 20.6 21 6.6Z" fill="url(#dawn)"/>
+  <path d="M22 21v5m7-11v16m7-12v8" stroke="#9affeb" stroke-width="4.35" stroke-linecap="round"/>
+  <path d="M4 20A20.6 20.6 0 0 1 44 20Q26 12 4 26" fill="url(#light)"/>
+  <path d="M35 3Q36 10 42 10Q36 11 35 17Q34 11 28 10Q34 9 35 3" fill="#fff"/>
+</svg>

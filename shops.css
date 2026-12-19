@@ -1,0 +1,70 @@
+/* Counter objects retain their own materials inside each of the three dialog themes. */
+.tapeCase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px;border:3px ridge #946047;background:repeating-linear-gradient(2deg,#4e3026,#512f22 3px,#603a2c 4px,#573529 6px);box-shadow:inset 0 5px 14px #130c0bb0}
+.tapeCase .demoTape{display:flex;position:relative;aspect-ratio:1.58;flex-direction:column;align-items:center;justify-content:flex-start;gap:7%;padding:4.5% 5% 0;border:2px outset #616462;border-radius:6px;background:repeating-linear-gradient(#373942,#3d4245 2px,#32363a 3px);box-shadow:0 3px 3px #160d0a99;isolation:isolate;color:#292825}
+.tapeCase .demoTape:hover,.tapeCase .demoTape[aria-pressed=true]{transform:translateY(-3px);outline:2px solid var(--strip);outline-offset:0}
+.tapeLabel{display:flex;width:100%;align-items:center;justify-content:space-between;gap:4px;background:#ebdebc;border-bottom:5px solid var(--strip);padding:3% 4%;line-height:1.1}
+.tapeLabel b{font:bold clamp(12px,3.1vw,16px) KaiTi,serif;white-space:nowrap}
+.tapeLabel small{font:bold 9px/1.2 Consolas,monospace;max-width:4.2em;white-space:normal;color:#4a403b;overflow-wrap:anywhere}
+.reels{width:77%;height:27%;position:relative;display:flex;align-items:center;justify-content:space-between;background:#161b1c;border-radius:24px;border:1px solid #7a7265;padding:0 4%}
+.reels:before{content:"";position:absolute;inset:23% 32%;background:linear-gradient(90deg,#52413a 19%,#a39982 20% 80%,#3b2823 81%);border-radius:1px}
+.reels i{width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#222 34%,transparent 36%),repeating-conic-gradient(#d3d0bd 0deg 35deg,#615953 36deg 60deg)}
+.demoTape[aria-pressed=true] i{animation:reelSpin 2.8s linear infinite}
+@keyframes reelSpin{to{transform:rotate(360deg)}}
+.tapeLip{position:absolute;bottom:0;width:70%;height:17%;background:radial-gradient(circle at 12% 60%,#151819 4%,transparent 5%),radial-gradient(circle at 88% 60%,#151819 4%,transparent 5%),#505357;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.listenStatus{font-size:13px;letter-spacing:.09em;text-align:center;margin-top:15px;color:var(--ink)}
+.deskGame{width:min(310px,100%);margin:auto;background:#bfbfbf;padding:3px;border:2px outset #eee;color:#101010;font:14px SimSun,serif}
+.mineTitle{background:linear-gradient(90deg,#10106c,#387fbd);font-weight:bold;color:white;padding:5px 7px}
+.minePanel{padding:9px;border:3px outset white}
+.mineTools,.mineFooter{display:flex;align-items:center;justify-content:space-between;padding:5px;border:2px inset #eee}
+.mineTools output{background:#1e0d09;color:#fa392d;font:bold 24px/1.18 Consolas,monospace;padding:0 4px}
+.deskGame button{font-weight:bold;background:#c0c0c0;color:#202326;border:3px outset #fafafa;border-radius:0;line-height:1;padding:0}
+.deskGame button:active,.deskGame button[aria-pressed=true]{border-style:inset;background:#e2e2e2}
+#mineFace{width:33px;aspect-ratio:1;position:relative;font:23px/1 Arial;background:radial-gradient(#ffdf30 52%,#b6b6b6 54%);color:#202020}
+.mineGrid{margin-top:8px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:3px inset #eee}
+.mineGrid button{aspect-ratio:1;font:bold 18px/1 Arial,sans-serif}
+.mineGrid button[data-view=open],.mineGrid button[data-view=bomb]{border:1px solid #919191;border-bottom:none;border-right:none}
+.mineGrid button[data-view=bomb]{background:#fa654c}
+.mineFooter{border:0;padding:5px 12px 3px}
+#mineMarker{padding:4px 10px}
+@media(max-width:490px){.tapeLabel small{display:none}.tapeLabel{justify-content:center}.tapeCase{gap:6px;padding:6px}.tapeLabel b{font-size:11px}}
+
+/* The contact sheet is also the four-position selector. Keep the controls off the printed pixels. */
+#modal[data-kind=stickers]{width:min(642px,95vw)}
+#modal[data-kind=stickers] #modalBody{padding:18px}
+.photoProof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(215px,1fr);gap:19px;align-items:center}
+.paperWrap{position:relative;box-shadow:1px 5px 15px #130c2975}
+.paperWrap canvas{display:block;width:100%;height:auto}
+.focusSquare{position:absolute;inset:10.64% 4.44% 10.45% 4.21%;display:grid;grid-template-columns:1fr 1fr;gap:2.29%}
+.focusSquare button{outline-offset:-4px}
+.focusSquare button:hover{box-shadow:inset 0 0 0 3px #ffffdb}
+.focusSquare button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #3b3c62, inset 0 0 0 4px #fff9df;outline:2px dashed #e45965;outline-offset:1px}
+.proofTools{display:grid;gap:10px;min-width:0}
+.proofLegend,.proofIndex{font-weight:bold;letter-spacing:1.5px;font-size:13px}
+#proofNumber{margin-top:4px}
+.frameNames,.facePicker,.editKeys,.proofChoices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.facePicker{grid-template-columns:repeat(5,1fr)}
+.proofChoices{grid-template-columns:repeat(4,1fr)}
+.photoProof .miniKey{background:var(--key);color:var(--ink);border:1px solid var(--line);border-radius:var(--button);font-size:13px;line-height:1.4;padding:8px 1px;box-shadow:var(--shine)}
+.proofChoices .miniKey,.frameNames .miniKey{border-bottom:4px solid var(--accent)}
+.photoProof .miniKey:hover{outline:1px solid var(--focus);filter:brightness(1.12)}
+.photoProof .miniKey[aria-pressed=true]{border-color:var(--focus);box-shadow:var(--shine),inset 0 0 0 1px var(--focus)}
+.photoProof .miniKey.primary{background:#236862;color:#fff4ca;border-color:#69a898;font-weight:bold;letter-spacing:2px;padding:10px}
+.photoProof .miniKey:disabled{opacity:.74;outline:none}
+.markStrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.markStrip .miniKey{padding:1px;display:grid;place-items:center;background:#f4e4ce;border-color:#a4837a}
+.markStrip .miniKey[aria-pressed=true]{background:#ffc1b6;border-color:#973449;box-shadow:inset 0 0 0 1px #e45369}
+.markStrip .miniKey:disabled{filter:grayscale(1);opacity:.38;cursor:help}
+.markStrip canvas{width:100%;max-width:30px;display:block}
+@media(prefers-reduced-motion:no-preference){
+  .developing{animation:stickerOut .89s ease-out}
+  @keyframes stickerOut{0%{filter:brightness(3)}28%{filter:brightness(1.55)}100%{filter:brightness(1)}}
+}
+@media(max-width:566px){
+  #modal[data-kind=stickers] #modalBody{padding:13px}
+  .photoProof{grid-template-columns:1fr;gap:13px}
+  .paperWrap{width:min(65vw,33svh);margin:auto}
+  .frameNames{grid-template-columns:repeat(4,1fr)}
+  .proofTools{gap:6px}
+  .photoProof .miniKey{font-size:12px;padding:6px 0}
+  .markStrip .miniKey{padding:1px}
+}

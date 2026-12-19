@@ -1,0 +1,13 @@
+{
+  "name": "midnight-frequency",
+  "version": "1.0.0",
+  "private": true,
+  "description": "午夜频段 · 千禧年氛围探索游戏",
+  "scripts": {
+    "build": "node publish.cjs",
+    "offline": "node build.cjs"
+  },
+  "devDependencies": {
+    "terser": "5.51.4"
+  }
+}
