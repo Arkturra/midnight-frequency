@@ -14,13 +14,20 @@
     const preview=Layout.config.preview;
     const saved = preview?{floor:preview}:load(), { floors, shops } = District;
     const initialFloor = Object.hasOwn(floors,saved.floor) ? saved.floor : 'station';
+    const trainExit={x:16.49,z:1.03,yaw:-1.29,angle:-1.32,pitch:-.055};
+    const weatherNames={rain:'小雨',snow:'飘雪',clear:'晴夜'};
+    // Old saves wrote the default rain even before the player went outdoors.
+    const atTrainExit=initialFloor==='street' && saved.x===trainExit.x && saved.z===trainExit.z;
+    const legacyRain=saved.weather==='rain' && saved.weatherChosen!==true && (initialFloor==='station'||atTrainExit);
+    const weather=!legacyRain && Object.hasOwn(weatherNames,saved.weather) ? saved.weather : 'clear';
     const coarsePointer=matchMedia('(pointer:coarse)');
     const defaultResolution=coarsePointer.matches?480:640;
     const resolution=[320,480,640,'native'].includes(saved.resolution)?saved.resolution:
         saved.quality===.54?320:saved.quality===1?640:Number.isFinite(saved.quality)?480:defaultResolution;
     $('resolution').value=String(resolution);
     const s = { ...floors[initialFloor].spawn, floor:initialFloor, first:false, mood:0, photos:[null,null,null], printed:false,
-        tapes:[], finished:false, clues:[], tuned:false, perfect:false, weather:'rain', crt:true, resolution, monitor:false, sensitivity:1 };
+        tapes:[], finished:false, clues:[], tuned:false, perfect:false, weather, weatherChosen:saved.weatherChosen===true,
+        crt:true, resolution, monitor:false, sensitivity:1 };
     let level, travelling=false, touchLook=null, hover=null, lockPending=false;
     let renderer, scene, camera, actor, geometry, costume, baseImage, faceMap, modelMat, portraitRender, portraitScene, portraitCam, portraitActor, world;
     const keys = new Set(), rigVertices = Array.from({ length: 6 }, () => []), rigRotation = new T.Matrix4(), rigEuler = new T.Euler(), rigPoint = new T.Vector3();
@@ -535,7 +542,6 @@
         b.onclick = fn;
         $('modalBody').appendChild(b);
     }
-    const weatherNames={rain:'小雨',snow:'飘雪',clear:'晴夜'};
     function showWeather(mode){
         $('weatherName').textContent=weatherNames[mode];
         $('weatherBtn').querySelector('use').setAttribute('href','#i-'+mode);
@@ -543,6 +549,7 @@
     }
     function setWeather(mode) {
         s.weather=mode;
+        s.weatherChosen=true;
         showWeather(mode);
         syncSave();
     }
@@ -760,7 +767,7 @@
             return;
         }
         if(to)return travel(to,'bus','river');
-        travel('street',{x:16.49,z:1.03,yaw:-1.29,angle:-1.32,pitch:-.055},'street');
+        travel('street',trainExit,'street');
     }
     $('skipRide').onclick=getOff;
     function destinations(physical=false) {
@@ -2651,7 +2658,6 @@
         s.printed=saved.printed===true && s.photos.every(Boolean);
         if(s.tuned) Radio.secret(false);
         if(s.floor==='aero')Radio.prairie(true);
-        if(Object.hasOwn(weatherNames,saved.weather)) s.weather=saved.weather;
         showWeather(s.weather);
         sizeFrame();
         new ResizeObserver(()=>{stageResized=true}).observe(stage);
