@@ -4,6 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { gzipSync } = require('node:zlib');
 const { minify } = require('terser');
+const embedPassageFonts = require('./passage-fonts.cjs');
 const root = __dirname;
 const out = path.join(root, 'docs');
 const read = name => fs.readFileSync(path.join(root, name));
@@ -20,7 +21,7 @@ async function build() {
     if (!html.includes('id="layout-data">')) throw Error('Missing scene slot');
     html = html.replace(/(<script type="application\/json" id="layout-data">)[^<]*/, (_, tag) => tag + layout);
     html = html.replace(/<link rel="stylesheet" href="([\w-]+\.css)">/g, (_, file) =>
-        '<style>\n' + source(file) + '\n</style>');
+        '<style>\n' + embedPassageFonts(source(file)) + '\n</style>');
     html = html.replaceAll('assets/mark.svg', asset('assets/mark.svg'));
     // Avoid opening four music streams and the TV recording during first paint.
     html = html.replace(/<audio\b[^>]*\bsrc="(assets\/[\w-]+\.mp3)"[^>]*>/g, (tag, file) => {

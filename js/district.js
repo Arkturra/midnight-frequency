@@ -39,7 +39,7 @@ const District = (() => {
         });
     }
     function stairs(k,x,z,angle,floor) {
-        Furnishings.stairs(k,x,z,angle,floor,sign);
+        Furnishings.stairs(k,x,z,angle,floor);
     }
     function skyline(k,roof,river,courtyard=false) {
         const {box,plane} = k;
@@ -793,7 +793,7 @@ const District = (() => {
         light(-17.28,2.33,-1.82,3.39,'#ffb78b',2.16);
         light(3.54,1.37,6.8,3.39,'#ffbf80',2.34);
         light(10,2.48,9.55,3.7,'#96d7dc',1.63);
-        light(17.4,2.45,-1.96,3.65,'#acf1cd',2.15);
+        light(17.4,2.45,-1.96,3.65,'#efc188',.71);
         light(-3,3.48,6.16,4.02,'#96bedf',1.69);
         const avenue=Avenue.build(k);
         shops.forEach((shop,i)=>k.part('shop'+i,shop.title+' · 店面',shop.x,-7.5,()=>storefront(k,shop,i)));

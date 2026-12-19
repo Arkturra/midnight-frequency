@@ -293,7 +293,27 @@ button svg {
 .travel b {color:var(--lime);margin:0 4px}
 .travel kbd {margin-left:4px}
 .travel button:hover {color:var(--lime)}
+/* Match the optical size of route digits to the CJK place names. */
+@font-face {
+  font-family:"Passage Open Sans";
+  src:url("assets/passage-open-sans.woff2") format("woff2");
+  font-weight:400 700;
+  size-adjust:98%;
+  font-display:swap;
+  unicode-range:U+0020,U+002D-0039,U+0041-005A,U+0061-007A,U+00B7;
+}
+@font-face {
+  font-family:"Passage Noto Sans SC";
+  src:url("assets/passage-noto-sans-sc.woff2") format("woff2");
+  /* Keep 路 legible beside the bolder digits in the 07路 code. */
+  font-weight:490 565;
+  font-display:swap;
+  unicode-range:U+4E00-9FFF;
+}
 #curtain {
+  font-family:"Passage Open Sans","Passage Noto Sans SC",sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  font-synthesis:none;
   position:absolute;
   inset:0;
   z-index:14;
@@ -321,8 +341,10 @@ button svg {
 #passageCode {
   display:flex;
   align-items:center;
-  font:600 .76em/1 var(--mono),var(--sans);
-  letter-spacing:.08em;
+  font-size:.76em;
+  font-weight:675;
+  line-height:1;
+  letter-spacing:.055em;
 }
 #passageCode::after {
   content:"";
@@ -333,7 +355,13 @@ button svg {
   opacity:.52;
   transform:skewX(-19deg);
 }
-#passageName {color:#f1f2ef;font:500 1em/1.4 var(--sans);letter-spacing:.12em}
+#passageName {
+  color:#f1f2ef;
+  font-weight:470;
+  line-height:1.4;
+  letter-spacing:.095em;
+  margin-inline-end:-.095em;
+}
 .destination {
   width:100%;
   padding:15px 9px;

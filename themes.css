@@ -251,7 +251,7 @@ footer b {color:inherit}
   position:absolute;right:3.2%;bottom:calc(4.2% + 3.9em);display:flex;gap:.44em;
   flex-wrap:wrap;justify-content:flex-end;max-width:94%;font-size:clamp(11px,1.6cqw,15px);
 }
-#drinks:not([hidden]):has(+ #actions #interactPrompt[hidden]) {bottom:4.2%}
+#drinks:not([hidden]):where(:has(+ #actions #interactPrompt[hidden])) {bottom:4.2%}
 #drinks button:not([hidden]) {
   display:flex;align-items:center;gap:.51em;color:#f3fcff;font-size:inherit;font-weight:bold;
   background:var(--hud);border:1px solid var(--rim);border-radius:calc(var(--button) + 3px);
@@ -389,21 +389,34 @@ footer b {color:inherit}
 .bindings span {font:500 13px var(--sans);color:var(--ink)}
 #modal[data-kind=guide] .modalbtn {width:100%;margin-right:0}
 .destination {
+  --badge-size:38px;
   padding:10px 9px;grid-template-columns:50px minmax(0,1fr) auto;
   color:var(--ink);border-color:var(--hair);font-size:15px;line-height:1.25;
 }
 .destination b {
-  font:bold 16px var(--mono);display:grid;place-items:center;
-  width:38px;height:38px;background:var(--key);box-shadow:var(--shine);border:1px solid var(--key-border);
+  font:675 16px/1 "Passage Open Sans","Passage Noto Sans SC",sans-serif;display:grid;place-items:center;
+  width:var(--badge-size);height:var(--badge-size);background:var(--key);box-shadow:var(--shine);border:1px solid var(--key-border);
   border-radius:var(--button);color:var(--lime);
+}
+.destination b svg {width:70%;height:70%;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.destination[data-floor=river] b {
+  position:relative;height:calc(var(--badge-size) - 10px);margin-bottom:10px;
+  font-size:13px;border-radius:6px;
+}
+.destination[data-floor=river] b::after {
+  content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  width:14px;height:10px;border-bottom:2px solid var(--lime);border-radius:1px;
+  background:linear-gradient(var(--lime),var(--lime)) center/2px 100% no-repeat;
 }
 .destination small {color:var(--dim);font-size:12px;line-height:1.35}
 .destination i {display:inline-flex;align-items:center;gap:3px;color:var(--lime);font-size:12px;white-space:nowrap;font-weight:bold}
 .destination svg {stroke-width:2}
-.destination:hover {background:#859fba21}
-.destination:disabled {background:#75c6c51a;color:var(--ink);box-shadow:inset 3px 0 var(--pink)}
-.destination:disabled b {background:var(--press);color:var(--active-ink)}
-[data-theme=aero] .destination:disabled {
+.destination:hover:enabled {background:#859fba21}
+.destination:disabled:not([aria-current]) {background:none;color:var(--dim);opacity:.7}
+.destination:disabled:not([aria-current]) i {color:var(--dim)}
+.destination[aria-current] {background:#75c6c51a;color:var(--ink);box-shadow:inset 3px 0 var(--pink)}
+.destination[aria-current] b {background:var(--press);color:var(--active-ink)}
+[data-theme=aero] .destination[aria-current] {
   background:linear-gradient(90deg,#d7f8ff,#bce9ff);box-shadow:inset 3px 0 #0889cc;
 }
 .weatherOptions {gap:7px;margin-top:6px;padding-top:14px;border-top:1px solid var(--hair)}
@@ -476,9 +489,10 @@ footer b {color:inherit}
   .bindings {grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1fr);gap:0 8px}
   .bindings span,.bindings kbd {font-size:11px}
   .bindings kbd {margin:7px 0}
-  .destination {padding:9px 6px;grid-template-columns:42px 1fr auto;font-size:13px}
+  .destination {--badge-size:33px;padding:9px 6px;grid-template-columns:42px 1fr auto;font-size:13px}
   .destination small {font-size:11px}
-  .destination b {width:33px;height:33px;font-size:14px}
+  .destination b {font-size:14px}
+  .destination[data-floor=river] b {font-size:11px}
   .destination i {font-size:11px}
   .weatherOptions {gap:4px}
   .weatherOptions button {padding:6px 8px}
@@ -499,7 +513,7 @@ footer b {color:inherit}
   .mission-title {flex-wrap:wrap}
   .choice .seg button {white-space:normal!important}
   #archive {font-size:9px}
-  .destination i svg {display:none}
+  .destination[aria-current] i svg {display:none}
 }
 @media(max-width:375px),(pointer:coarse) and (orientation:portrait) and (max-width:600px){
   /* Three expressions above two equal halves, aligned with the camera buttons. */
@@ -515,7 +529,6 @@ footer b {color:inherit}
 
 kbd.pressed,:is(#interactPrompt,#restPrompt) kbd.pressed {transform:translateY(1px);box-shadow:none!important;filter:brightness(.85)}
 .controlbar kbd.pressed {color:var(--active-ink);background:var(--press)}
-.destination[data-floor=river] b {font-size:13px}
 .destination span {padding-right:4px}
 .destination small {text-wrap:pretty}
 .destination i {margin-left:4px}
@@ -548,7 +561,6 @@ kbd.pressed,:is(#interactPrompt,#restPrompt) kbd.pressed {transform:translateY(1
   .destination small {padding-right:2px}
   .destination i svg {width:12px;height:12px}
   .destination b {font-size:13px}
-  .destination[data-floor=river] b {font-size:11px}
 }
 @media(max-width:355px){
   .brand .glassIcon,.brand img {width:26px;height:26px}
@@ -648,7 +660,7 @@ kbd.pressed,:is(#interactPrompt,#restPrompt) kbd.pressed {transform:translateY(1
 [data-theme=nocturne] .seg button+button {border-left-color:#7dd6ff4a}
 [data-theme=nocturne] :is(.seg,.weatherOptions) [aria-pressed=true],
 [data-theme=nocturne] #modalBody .modalbtn:first-of-type,
-[data-theme=nocturne] .destination:disabled b {
+[data-theme=nocturne] .destination[aria-current] b {
   color:var(--active-ink);background:var(--press);
   text-shadow:0 1px #d7fffb9c;
   box-shadow:var(--shine),inset 0 -1px #0394b78a;
@@ -702,7 +714,7 @@ kbd.pressed,:is(#interactPrompt,#restPrompt) kbd.pressed {transform:translateY(1
   border-color:#ffcdc6;box-shadow:inset 0 1px #fffb,0 1px 3px #00163e9d;
 }
 [data-theme=nocturne] #closeModal:hover {filter:brightness(1.18)}
-[data-theme=nocturne] .destination:disabled {
+[data-theme=nocturne] .destination[aria-current] {
   background:linear-gradient(90deg,#18e8d927,#2395dc4a);box-shadow:inset 3px 0 #6fffe5;
 }
 [data-theme=nocturne] .tuner {background:#020f36;border:1px solid #4898c7;box-shadow:inset 0 3px 6px #0007}

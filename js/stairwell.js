@@ -113,7 +113,9 @@ const Stairwell=(()=>{
     }
 
     // Use a separate seed: adding chips to a tread must not change trees and windows across town.
+    let finishes;
     function materials(){
+        if(finishes)return finishes;
         let state=7081;
         const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
         function tile(size,base,draw){
@@ -296,14 +298,13 @@ const Stairwell=(()=>{
             grad.addColorStop(0,'#fff9d276');grad.addColorStop(.5,'#ffc77341');grad.addColorStop(1,'#ffb79200');
             g.fillStyle=grad;g.fillRect(0,0,64,64);
         });
-        return {stone,paint,lime,wood,panes,light,doors,treads,landingStone};
+        return finishes={stone,paint,lime,wood,panes,light,doors,treads,landingStone};
     }
-    function build(k){
-        const {box,add,plane,cylinder,local,solid,flight}=k;
-        const {stone,paint,lime,wood,panes,light,doors,treads,landingStone}=materials();
-        const iron='#34413b',trim='#213a30',aged='#89978a';
-        const lamps=[];
-        let entry;
+    const iron='#34413b',trim='#213a30',aged='#89978a';
+    // The street and rooftop entrances use the same stone, timber and folding gates.
+    function masonry(k){
+        const {box,add}=k;
+        const {stone,paint,lime,wood,treads}=materials();
         // Map by physical width, but always line up the bottom of the paint with the floor.
         let paintOffset=0;
         function coat(geo,span){
@@ -358,29 +359,52 @@ const Stairwell=(()=>{
                 }
             }
         }
-        function climb(side,z0,z1,y){
-            const x=side*.88,dir=Math.sign(z1-z0),rise=half/steps;
-            flight(x,1.76,z0,z1,y,y+half,.3);
-            wedge(x,z0,z1,y-.2,y+half-.2,1.745,.2,lime,'#b8b8b2');
+        function stairRun(x,z0,z1,y,span){
+            const dir=Math.sign(z1-z0),rise=half/steps;
+            wedge(x,z0,z1,y-.2,y+half-.2,span+.01,.2,lime,'#b8b8b2');
             for(let i=1;i<=steps;i++){
                 const h=y+i*rise,z=z0+dir*tread*i;
                 // Bevel just the approach edge. Both directions use the same worn strip
                 // with the grooves towards the person climbing the stairs.
-                const slab=new T.BoxGeometry(1.735,rise*1.06,tread,6,2,1);
+                const slab=new T.BoxGeometry(span,rise*1.06,tread,6,2,1);
                 const pos=slab.attributes.position,uv=slab.attributes.uv,n=slab.attributes.normal;
                 const variant=(i*5+Math.round(y/half)*2)%treadVariants;
                 for(let j=0;j<pos.count;j++){
                     const x=pos.getX(j),v=pos.getY(j),z=pos.getZ(j);
                     const depth=.5+dir*z/tread;
                     const row=n.getY(j)>.9?1+depth*35:v>.001?39:v<-.001?61:42;
-                    const u=Math.abs(n.getX(j))>.9?depth:dir*x/1.735+.5;
+                    const u=Math.abs(n.getX(j))>.9?depth:dir*x/span+.5;
                     uv.setXY(j,u,1-(variant+row/64)/treadVariants);
                     if(depth<.01&&v>.001)pos.setZ(j,z+dir*.011);
                     if(Math.abs(v)<.001)pos.setY(j,rise*.53-.012);
                 }
                 add(slab,x,h-rise*.53,z,0,treads,'#f3f0e9');
             }
-            box(x,y-.084,z0+dir*tread*.25,1.736,.168,tread*.5,stone);
+            box(x,y-.084,z0+dir*tread*.25,span+.001,.168,tread*.5,stone);
+        }
+        function grille(side,z){
+            for(let j=0;j<4;j++){
+                const u=side*(1.18+j*.066);
+                box(u,1.18,z+.184,.029,2.342,.041,null,iron);
+                if(j<3)for(let m=0;m<6;m++){
+                    const h=.12+m*.359;
+                    rod([u,h,z+.211],[u+.066*side,h+.358,z+.211],.009,iron);
+                    rod([u,h+.358,z+.216],[u+.066*side,h,z+.216],.009,iron);
+                }
+            }
+            for(const y of [.067,1.09,2.31])box(side*1.278,y,z+.178,.26,.078,.091,S.patina,'#597269');
+        }
+        return {painted,wedge,rod,stripe,rail,stairRun,grille,half,run,tread,...materials()};
+    }
+    function build(k){
+        const {box,add,plane,cylinder,local,solid,flight}=k;
+        const {stone,lime,wood,panes,light,doors,landingStone,painted,rod,stripe,rail,stairRun,grille}=masonry(k);
+        const lamps=[];
+        let entry;
+        function climb(side,z0,z1,y){
+            const x=side*.88;
+            flight(x,1.76,z0,z1,y,y+half,.3);
+            stairRun(x,z0,z1,y,1.735);
             stripe(side,z0,z1,y,y+half);
             rail(side*.081,z0,z1,y,y+half);
         }
@@ -534,16 +558,7 @@ const Stairwell=(()=>{
                 solid(x,front,.795,.23,2.49);
                 box(side*1.12,1.231,front,.084,2.46,.264,S.patina,'#54635a');
                 // Folded steel security grilles stand against the jambs.
-                for(let j=0;j<4;j++){
-                    const u=side*(1.18+j*.066);
-                    box(u,1.18,front+.184,.029,2.342,.041,null,iron);
-                    if(j<3)for(let m=0;m<6;m++){
-                        const h=.12+m*.359;
-                        rod([u,h,front+.211],[u+.066*side,h+.358,front+.211],.009,iron);
-                        rod([u,h+.358,front+.216],[u+.066*side,h,front+.216],.009,iron);
-                    }
-                }
-                for(const y of [.067,1.09,2.31])box(side*1.278,y,front+.178,.26,.078,.091,S.patina,'#597269');
+                grille(side,front);
             }
             solid(0,front,width,.23,storey*4,2.435);
             box(0,2.77,front,width,.68,.209,lime,'#b8af99');
@@ -892,5 +907,5 @@ const Stairwell=(()=>{
         }
         return {update,top,atDoor,returnPose,openDoor:entry.open};
     }
-    return {front,width,room,run,inside,build,cameraBank,atEntry,scope,door301};
+    return {front,width,room,run,inside,build,cameraBank,atEntry,scope,door301,masonry};
 })();

@@ -1,10 +1,11 @@
 const fs = require('node:fs');
+const embedPassageFonts = require('./passage-fonts.cjs');
 const read = path => fs.readFileSync(path, 'utf8');
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync('assets/mark.svg').toString('base64');
 const license = read('assets/three-LICENSE.txt');
 function bundle(file){return read(file)
     .replaceAll('assets/mark.svg', logo)
-    .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, path) => '<style>\n' + read(path) + '\n</style>')
+    .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, path) => '<style>\n' + embedPassageFonts(read(path)) + '\n</style>')
     .replace(/<script src="([^"]+)"><\/script>/g, (_, path) => {
         const credit = path === 'assets/three.min.js' ? '/* ' + license + ' */\n' : '';
         return '<script>\n' + credit + read(path) + '\n</script>\n';

@@ -133,10 +133,15 @@ body:is(.game-full,.bare-view) #stage #filmTools{left:var(--safeL);right:auto;to
   #stage #skipRide{bottom:var(--safeB);right:var(--safeR)}
   #actions :is(kbd,span,svg:not(.touchGlyph)),#stage #skipRide kbd,#drinks :is(kbd,span){display:none}
   #stage #actions button .touchGlyph,#stage #skipRide svg{display:block;width:58%;height:58%;stroke-width:1.8}
+  /* The can stays above the sprint key even when the interaction prompt disappears. */
   #stage #drinks:not([hidden]){
-    position:absolute;inset:auto auto var(--safeB) 50%;transform:translateX(-50%);display:flex;flex-wrap:nowrap;gap:6px;
+    inset:auto var(--safeR) calc(var(--safeB) + 2 * var(--tap) + 23px) auto;
+    z-index:5;flex-wrap:nowrap;gap:8px;
   }
-  #stage #drinks button:not([hidden]){display:grid;place-items:center;padding:0;width:43px;height:43px;gap:0;font-size:0;border-radius:50%;background:var(--glass-base)}
+  #stage #drinks button:not([hidden]){
+    display:grid;place-items:center;padding:0;width:var(--tap);height:var(--tap);gap:0;font-size:0;
+    border-radius:50%;background:linear-gradient(170deg,#ffffff47,#ffffff0d 48%,#0003 52%,#20334b30),var(--glass-base);
+  }
   #stage #drinks i{font-size:15px}
   #stage #courtHUD:not([hidden]){right:calc(var(--safeR) + var(--tap) + 16px);bottom:var(--safeB);width:auto;padding:5px 6px;border-radius:17px;display:grid;grid-template-columns:repeat(3,40px);gap:3px;background:var(--glass-base)}
   #stage #courtHUD button{display:grid;place-items:center;border-radius:50%;height:40px;width:40px;padding:0;margin:0;font-size:0}
@@ -148,7 +153,6 @@ body:is(.game-full,.bare-view) #stage #filmTools{left:var(--safeL);right:auto;to
 }
 @media (pointer:coarse) and (max-width:505px){
   .operator .choice .views button{min-height:30px}
-  #stage #drinks:not([hidden]){left:var(--safeL);bottom:calc(var(--safeB) + clamp(106px,28cqw,130px) + 4px);transform:none}
   #stage #courtHUD:not([hidden]){grid-template-columns:repeat(2,40px)}
   #stage #courtHUD #shoot{grid-column:1/-1;width:100%;border-radius:20px}
   #stage:has(#courtHUD:not([hidden])) #actions{bottom:calc(var(--safeB) + 113px)}

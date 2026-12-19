@@ -14,6 +14,7 @@
     const preview=Layout.config.preview;
     const saved = preview?{floor:preview}:load(), { floors, shops } = District;
     const initialFloor = Object.hasOwn(floors,saved.floor) ? saved.floor : 'station';
+    const stairLinks={street:'roof',roof:'street'};
     const trainExit={x:16.49,z:1.03,yaw:-1.29,angle:-1.32,pitch:-.055};
     const weatherNames={rain:'小雨',snow:'飘雪',clear:'晴夜'};
     // Old saves wrote the default rain even before the player went outdoors.
@@ -275,8 +276,7 @@
     function findTarget() {
         if (travelling || !ready) return;
         let best = 2.15, t = null,flatItem;
-        const stairs=floors[s.floor].stairs;
-        if(stairs&&near(...stairs,2.44,s.floor==='river'?'riverStop':null))t=s.floor==='river'?'ride':'stairs';
+        if(stairLinks[s.floor]&&near(...floors[s.floor].stairs,2.24))t='stairs';
         if(s.floor==='flat'){
             flatItem=level.near(s);
             t=flatItem?.id??null;
@@ -298,6 +298,7 @@
             });
             if(near(...Ocean.vend,2.49,'oceanCola'))t='cola';
         }else if(s.floor==='river'){
+            if(near(...River.floor.stairs,2.44,'riverStop'))t='ride';
             if(Skiff.near(s))t='toBay';
             const [cx,cz]=level.point('counter',...River.camera);
             const [dx,dz]=level.point('counter',...River.studio);
@@ -411,7 +412,7 @@
             map: '查看站内导览',
             ride:'乘 07 路回千禧街口',develop:'冲洗照片',getCamera:'拿起老式相机',flatEnter:'打开 301 室的门',mail:'读信箱里的明信片',court:'找篮板上的刻字',
             ...Object.fromEntries(River.spots.map((m,i)=>['snap'+i,'留影 · '+m.title])),
-            phone: '拿起听筒', stairs: '走楼梯', bus:'乘 07 路去南塘里', news:'翻阅跨年特刊',
+            phone: '拿起听筒', stairs: s.floor==='street'?'上楼 · 阁楼与天台':'下楼 · 千禧街口', bus:'乘 07 路去南塘里', news:'翻阅跨年特刊',
             desktop:'进入视窗彼岸', radio:'调谐天台收音机',
             file0:'播放夜风.wav',file1:'查询中庭导览',file2:'读取观景台留言',goHome:'回到卧室',
             soap:level.toys?.[0].on?'关闭泡泡机':'启动泡泡机',bells:'轻拨玻璃风铃',
@@ -423,7 +424,9 @@
         if(caption.textContent!==action){
             caption.textContent=action;
             prompt.setAttribute('aria-label',action);
-            const icon=t==='sit'?'seat':t==='stand'?'stand':['stairs','metro','bus','ride','toBay','harborHome'].includes(t)?'journey':'hand';
+            const icon=t==='sit'?'seat':t==='stand'?'stand':
+                t==='stairs'?(s.floor==='roof'?'descend':'stairs'):
+                ['metro','bus','ride','toBay','harborHome'].includes(t)?'journey':'hand';
             prompt.querySelector('.touchGlyph use').setAttribute('href','#i-'+icon);
         }
     }
@@ -770,16 +773,19 @@
         travel('street',trainExit,'street');
     }
     $('skipRide').onclick=getOff;
-    function destinations(physical=false) {
+    function destinations() {
         if(!ready || travelling) return;
-        displayModal(physical?'STAIRS   /   '+floors[s.floor].id:'LAST SERVICE   /   00:17',physical?'<h2>楼梯口</h2>':'<h2>夜间出行</h2>','travel');
+        displayModal('LAST SERVICE   /   00:17','<h2>夜间出行</h2>','travel');
         const street=Layout.config.levels.street;
         const atBus=atBusStop()||(s.floor==='street'&&street?.busStop?.deleted&&street?.busShelter?.deleted);
         const atDock=s.floor==='river'&&Skiff.near(s);
-        const stops=!s.routes.street?['street','station']:physical?['roof','street','station']:
-            [...(s.floor==='flat'?['flat']:[]),...(s.paradise?['aero']:[]),'harbor','river','ocean','roof','street','station'];
+        const stops=['station','street','roof','river','harbor','ocean'];
+        if(s.paradise)stops.push('aero');
+        if(s.floor==='flat')stops.push('flat');
         for(const name of stops) {
             const floor=floors[name];
+            const current=s.floor===name;
+            const locked=!s.routes.street&&name!=='station'&&name!=='street';
             const train=name==='street'&&!s.routes.street;
             const bus=(name==='harbor'||name==='river')&&!s.routes.river;
             const ferry=name==='harbor'&&!s.routes.harbor;
@@ -790,10 +796,13 @@
             const b=document.createElement('button');
             b.className='destination';
             b.dataset.floor=name;
-            b.innerHTML='<b>'+floor.id+'</b><span>'+floor.name+'<small>'+detail+'</small></span><i>'+
-                (s.floor===name?'<svg aria-hidden="true"><use href="#i-pin"/></svg>当前位置':'<svg aria-hidden="true"><use href="#i-right"/></svg>')+'</i>';
-            b.disabled=s.floor===name;
-            if(b.disabled)b.setAttribute('aria-current','location');
+            const badge=name==='harbor'?'<svg aria-hidden="true"><use href="#i-ferry"/></svg>':floor.id;
+            const icon=current?'pin':locked?'locked':'right';
+            b.innerHTML='<b>'+badge+'</b><span>'+floor.name+'<small>'+(locked?floor.detail:detail)+'</small></span>'+
+                '<i><svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>'+(current?'当前位置':'')+'</i>';
+            b.disabled=current||locked;
+            if(current)b.setAttribute('aria-current','location');
+            if(locked)b.title='乘 02 夜行线到达千禧街口后开放';
             b.onclick=()=>{
                 if(train)return onPlatform()?boardTrain():travel('station','platform');
                 if(bus)return atBus?boardBus('river'):travel('street','busStop');
@@ -803,7 +812,7 @@
                 }
                 if(s.floor==='flat'&&name==='river')return travel(name,'flat');
                 if(Skiff.stops[s.floor]?.to===name)return travel(name,Skiff.arrival(name));
-                travel(name,s.floor==='aero'&&name==='roof'?'bedroom':physical);
+                travel(name,s.floor==='aero'&&name==='roof'?'bedroom':false);
             };
             $('modalBody').appendChild(b);
         }
@@ -1247,7 +1256,7 @@
         if(target==='takePlane'||target==='throwPlane'||target==='returnPlane'){
             plane.interact(feet);findTarget();return;
         }
-        if(target==='stairs') return destinations(true);
+        if(target==='stairs')return travel(stairLinks[s.floor],'stairs');
         if(target==='sweepPC')return ShopPlay.mines(displayModal,()=>{
             if(!s.triedMines){s.triedMines=true;syncSave()}
         });

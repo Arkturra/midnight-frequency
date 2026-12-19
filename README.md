@@ -29,3 +29,5 @@ npm run build
 ## 素材
 
 Three.js 授权见 [MIT 许可](assets/three-LICENSE.txt)。中继站自动贩卖机录音来源见[采样说明](assets/station-drop.txt)。音乐与模型随游戏分发。
+
+转场的中文使用 Noto Sans SC，英文和数字使用 Open Sans。网页版与离线版都内嵌两款字体的 WOFF2 子集和 [SIL 开放字体许可证](assets/passage-OFL.txt)，无需安装字体或连接外部服务。新增场景时，请检查 `assets/passage-noto-sans-sc.woff2` 是否包含新地名的全部汉字。
